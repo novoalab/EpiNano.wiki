@@ -1,8 +1,8 @@
 Welcome to the EpiNano wiki!
 # prepare reference transcriptome
-`` samtools faidx transcriptome.fasta
+``` samtools faidx transcriptome.fasta
 java -jar picard.jar CreateSequenceDictionary R=transcriptome.fasta
-```
+
 # mapping reads to reference transcriptome
 minimap2 -ax map-ont transcriptome.fasta mod.fastq | samtools view -hSb -o mod.bam -
 minimap2 -ax map-ont transcriptome.fasta unm.fastq | samtools view -hSb -o unm.bam -
@@ -47,3 +47,4 @@ cat unm*MULTI*current.csv > unm.current.CSV
 ##3 assign current intensity to read and reference kmers
 python assign_current_to_per_read_kmer.py3 mod.current.csv mod.per_read_var.5mer.csv mod.per_site_var.5mer.csv
 python assign_current_to_per_read_kmer.py3 unm.current.csv unm.per_read_var.5mer.csv unm.per_site_var.5mer.csv
+```
