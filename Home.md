@@ -1,6 +1,6 @@
 Welcome to the EpiNano wiki!
-# prepare reference transcriptome
 ``` 
+# prepare reference transcriptome
 samtools faidx transcriptome.fasta
 java -jar picard.jar CreateSequenceDictionary R=transcriptome.fasta
 
