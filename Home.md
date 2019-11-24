@@ -16,10 +16,11 @@ samtools index unm.bam
 ```
 ##### calling variants
 ```
-samtools view -h -F 4 mod.bam |  java -jar ~/softs/jvarkit/dist/sam2tsv.jar -r transcriptome.fasta    > mod.tsv 2>err
-samtools view -h -F 4 unm.bam |  java -jar ~/softs/jvarkit/dist/sam2tsv.jar -r transcriptome.fasta    > unm.tsv 2>err
+samtools view -h -F 4 mod.bam |  java -jar ~/softs/jvarkit/dist/sam2tsv.jar -r transcriptome.fasta  > mod.tsv 2>err
+samtools view -h -F 4 unm.bam |  java -jar ~/softs/jvarkit/dist/sam2tsv.jar -r transcriptome.fasta  > unm.tsv 2>err
 ```
 
+##### compute per site variants frequencies 
 ```
 #1 if input tsv files are not very big
 # the following two scripts will compute variants frequencies and extract 5mers
@@ -35,10 +36,12 @@ for i in *small*tsv;do python per_site_var.frequency.py3 $i ;done
 cat mod_small_*tsv.freq | python3 combine_multi_per_site_var_frq.py3 > mod.per_site_var
 cat unm_small_*tsv.freq | python3 combine_multi_per_site_var_frq.py3 > unm.per_site_var
 ```
-#3 generate 5-mer window of per site variant frequencies
+###### generate 5-mer window of per site variant frequencies
 # outputs: mod.per_site_var.5mer.csv and unm.per_site_var.5mer.csv
+```
 python slide_per_site_var.py3 mod.per.site.var.csv
 python slide_per_site_var.py3 unm.per.site.var.csv
+```
 
 #now, it's time to add current intensity information extracted from event table
 #4 get read 5mers associated current intensity values (only support albacore basecalled fast5 files for the moment; a snippet for guppy basecalled fast5 will be provided soon)
