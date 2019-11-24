@@ -38,7 +38,7 @@ cat mod_small_*tsv.freq | python3 combine_multi_per_site_var_frq.py3 > mod.per_s
 cat unm_small_*tsv.freq | python3 combine_multi_per_site_var_frq.py3 > unm.per_site_var
 ```
 
-###### generate 5-mer window of per site variant frequencies. the outputs will be mod.per_site_var.5mer.csv and unm.per_site_var.5mer.csv
+##### generate 5-mer window of per site variant frequencies. the outputs will be mod.per_site_var.5mer.csv and unm.per_site_var.5mer.csv
 ```
 python slide_per_site_var.py3 mod.per.site.var.csv
 python slide_per_site_var.py3 unm.per.site.var.csv
