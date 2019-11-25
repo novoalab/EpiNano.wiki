@@ -14,8 +14,8 @@ samtools index unm.bam
 ```
 ##### calling variants
 ```
-samtools view -h -F 4 mod.bam |  java -jar ~/softs/jvarkit/dist/sam2tsv.jar -r transcriptome.fasta  > mod.tsv 2>err
-samtools view -h -F 4 unm.bam |  java -jar ~/softs/jvarkit/dist/sam2tsv.jar -r transcriptome.fasta  > unm.tsv 2>err
+samtools view -h -F 4 mod.bam |  java -jar sam2tsv.jar -r transcriptome.fasta  > mod.tsv 2>err
+samtools view -h -F 4 unm.bam |  java -jar sam2tsv.jar -r transcriptome.fasta  > unm.tsv 2>err
 ```
 
 ##### compute per site variants frequencies 
