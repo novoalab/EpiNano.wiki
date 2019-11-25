@@ -7,10 +7,8 @@ java -jar picard.jar CreateSequenceDictionary R=transcriptome.fasta
 ```
 ##### mapping reads to reference transcriptome
 ```
-minimap2 -ax map-ont transcriptome.fasta mod.fastq | samtools view -hSb -o mod.bam -
-minimap2 -ax map-ont transcriptome.fasta unm.fastq | samtools view -hSb -o unm.bam -
-samtools sort -@ 4 mod.bam mod.sort && mv mod.sort.bam mod.bam
-samtools sort -@ 4 unm.bam unm.sort && mv unm.sort.bam unm.bam
+minimap2 -ax map-ont transcriptome.fasta mod.fastq | samtools view -hSb - | samtools sort -@ 4 - mod.bam 
+minimap2 -ax map-ont transcriptome.fasta unm.fastq | samtools view -hSb - | samtools sort -@ 4 - unm.bam 
 samtools index mod.bam
 samtools index unm.bam
 ```
