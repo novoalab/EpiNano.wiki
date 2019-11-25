@@ -42,6 +42,12 @@ python slide_per_site_var.py3 mod.per.site.var.csv
 python slide_per_site_var.py3 unm.per.site.var.csv
 ```
 
+##### computer per read variant frequencies
+```
+python per_read_var.py3 mod.tsv
+python per_read_var.py3 unm.tsv
+```
+
 ##### get read 5mers associated current intensity values (only support albacore basecalled fast5 files for the moment; a snippet for guppy basecalled fast5 will be provided soon)
 ```
 for i in mod*MULTI*fast5;do python fast5ToCurrentIntensity.py3 $i;done # both single- and multi- fast5 are acceptable
