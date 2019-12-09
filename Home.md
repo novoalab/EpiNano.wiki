@@ -20,5 +20,5 @@ samtools view -h -F 4 unm.bam |  java -jar sam2tsv.jar -r transcriptome.fasta  >
 
 ##### compute per site/read variants frequencies 
 ```
-python /path/to/TSV_to_Variants_Freq.py3 -f 24.tsv -t 10
+python /path/to/TSV_to_Variants_Freq.py3 -f sam.tsv -t 10
 ```
