@@ -5,7 +5,7 @@ Welcome to the EpiNano wiki!
 samtools faidx transcriptome.fasta
 java -jar picard.jar CreateSequenceDictionary R=transcriptome.fasta
 ```
-##### mapping reads to reference transcriptome
+##### mapping reads to reference transcriptome (No trimming)
 ```
 minimap2 -ax map-ont transcriptome.fasta mod.fastq | samtools view -hSb - | samtools sort -@ 4 - mod.bam 
 minimap2 -ax map-ont transcriptome.fasta unm.fastq | samtools view -hSb - | samtools sort -@ 4 - unm.bam 
