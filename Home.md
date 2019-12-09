@@ -1,5 +1,9 @@
 Welcome to the EpiNano wiki!
 
+The commands below are based on the updated version of epinano, which was re-written in python3 and re-organized so as to avoid typing multiple commands. 
+
+The previous version written in python2.7 are still available at https://github.com/enovoa/EpiNano/releases 
+
 ##### prepare reference transcriptome
 ```
 samtools faidx transcriptome.fasta
