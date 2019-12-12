@@ -12,19 +12,17 @@ java -jar picard.jar CreateSequenceDictionary R=transcriptome.fasta
 ```
 * mapping reads to reference transcriptome (No trimming)
 ```
-minimap2 -ax map-ont transcriptome.fasta mod.fastq | samtools view -hSb - | samtools sort -@ 4 - mod.bam 
-minimap2 -ax map-ont transcriptome.fasta unm.fastq | samtools view -hSb - | samtools sort -@ 4 - unm.bam 
-samtools index mod.bam
-samtools index unm.bam
+minimap2 -ax map-ont transcriptome.fasta sample.fastq | samtools view -hSb - | samtools sort -@ 4 - sample.bam 
+samtools index sample.bam
 ```
 * calling variants
 ```
-samtools view -h -F 4 mod.bam |  java -jar sam2tsv.jar -r transcriptome.fasta  > mod.tsv 2>err
-samtools view -h -F 4 unm.bam |  java -jar sam2tsv.jar -r transcriptome.fasta  > unm.tsv 2>err
+samtools view -h -F 4 mod.bam |  java -jar sam2tsv.jar -r transcriptome.fasta  > sample.tsv 2>err
+
 ```
 * compute per site/read variants frequencies 
 ```
-python /path/to/TSV_to_Variants_Freq.py3 -f sam.tsv -t 10
+python /path/to/TSV_to_Variants_Freq.py3 -f sample.tsv -t 10
 ```
 More functional components will be added to add current intensity information from both albacore and guppy basecalled fast5 files. 
 <br/>
