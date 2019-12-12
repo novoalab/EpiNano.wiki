@@ -17,7 +17,7 @@ samtools index sample.bam
 ```
 * calling variants
 ```
-samtools view -h -F 4 mod.bam |  java -jar sam2tsv.jar -r transcriptome.fasta  > sample.tsv 2>err
+samtools view -h -F 4 sample.bam |  java -jar sam2tsv.jar -r transcriptome.fasta  > sample.tsv 2>err
 
 ```
 * compute per site/read variants frequencies 
