@@ -29,7 +29,8 @@ More functional components will be added to add current intensity information fr
 
 
 
-#### Commands used with the older version of EpiNano, which was written in python2 and run in more steps than the python3 versions.
+### Commands for the previous version of EpiNano
+The previous version of EpiNano was written in python2 and run in more steps than the python3 versions.
 
 * To extract features from basecalled FASTQ files:
 ```
