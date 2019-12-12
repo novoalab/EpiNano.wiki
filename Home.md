@@ -1,4 +1,4 @@
-# Welcome to the EpiNano wiki!
+Welcome to the EpiNano wiki!
 
 The commands below are based on the updated version of epinano, which was re-written in python3 and re-organized to avoid typing multiple commands as required by the [previous versions](https://github.com/enovoa/EpiNano/releases). 
 
@@ -26,7 +26,7 @@ python /path/to/TSV_to_Variants_Freq.py3 -f sam.tsv -t 10
 ```
 
 
-# Commands used with the older version of EpiNano, which was written in python2 and run in more steps than the python3 versions.
+### Commands used with the older version of EpiNano, which was written in python2 and run in more steps than the python3 versions.
 
 ## Running the software
 * To extract features from basecalled FASTQ files:
