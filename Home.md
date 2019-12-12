@@ -1,6 +1,7 @@
 Welcome to the EpiNano wiki!
 
-The commands below are based on the updated version of epinano, which was re-written in python3 and re-organized to avoid typing multiple commands as required by the [previous versions](https://github.com/enovoa/EpiNano/releases). 
+### Commands for the latest version of EpiNano.
+The latest version of epinano was re-written in python3 and re-organized to avoid typing multiple commands as required by the [previous versions](https://github.com/enovoa/EpiNano/releases). 
 
 * prepare reference transcriptome
 ```
