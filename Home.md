@@ -1,6 +1,6 @@
 Welcome to the EpiNano wiki!
 
--------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------\\\\\
 ### Commands for the latest version of EpiNano.
 The latest version of epinano was re-written in python3 and re-organized to avoid typing multiple commands as required by the [previous versions](https://github.com/enovoa/EpiNano/releases). 
 
