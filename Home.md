@@ -30,7 +30,7 @@ More functional components will be added to add current intensity information fr
 
 \
 \
-\\
+
 
 ### Commands for the previous version of EpiNano
 The previous version of EpiNano was written in python2 and run in more steps than the python3 versions.
