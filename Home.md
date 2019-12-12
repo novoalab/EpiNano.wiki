@@ -27,7 +27,8 @@ samtools view -h -F 4 unm.bam |  java -jar sam2tsv.jar -r transcriptome.fasta  >
 python /path/to/TSV_to_Variants_Freq.py3 -f sam.tsv -t 10
 ```
 More functional components will be added to add current intensity information from both albacore and guppy basecalled fast5 files. 
-  
+<br/>
+<br/>
   
   
 ### Commands for the previous version of EpiNano
