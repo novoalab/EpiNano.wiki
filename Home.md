@@ -1,7 +1,8 @@
 Welcome to the EpiNano wiki!
 
--------------------------------------------------------------------------------------------------------------------
 ### Commands for the latest version of EpiNano.
+-------------------------------------------------------------------------------------------------------------------
+
 The latest version of epinano was re-written in python3 and re-organized to avoid typing multiple commands as required by the [previous versions](https://github.com/enovoa/EpiNano/releases). 
 
 * prepare reference transcriptome
@@ -30,6 +31,7 @@ More functional components will be added to add current intensity information fr
   
   
 ### Commands for the previous version of EpiNano
+-------------------------------------------------------------------------------------------------------------------
 The previous version of EpiNano was written in python2 and run in more steps than the python3 versions.
 
 * To extract features from basecalled FASTQ files:
