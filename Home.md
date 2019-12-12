@@ -26,9 +26,8 @@ python /path/to/TSV_to_Variants_Freq.py3 -f sam.tsv -t 10
 ```
 
 
-### Commands used with the older version of EpiNano, which was written in python2 and run in more steps than the python3 versions.
+#### Commands used with the older version of EpiNano, which was written in python2 and run in more steps than the python3 versions.
 
-## Running the software
 * To extract features from basecalled FASTQ files:
 ```
 #1 trim the first and last few bad quality bases from raw fastq with NanoFilt (feel free to replace nanofilt with custome script)
