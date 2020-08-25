@@ -1,11 +1,12 @@
 Welcome to the EpiNano wiki!
 
-### Commands for Epinano 1.2 
+### Commands for Epinano 1.2 (hereafter referred to as Epi1.2)
 
-The commands to use Epinano 1.2 to detect RNA base modifications with and without using machine learing can be foound in *test_data/make_predictions/run.sh* and *test_data/train_models/train_test.sh*.
+The commands to use Epi1.2 to detect RNA base modifications with and without using machine learing can be foound in *test_data/make_predictions/run.sh* and *test_data/train_models/train_test.sh*.
 
 The commands for reads mapping are the same as shown for previous Epinano versions. But we encourage users to try out different mapping parameters and alternative mappers, for instance, using graphmap2 instead of minimap2. 
 
+Compared to previouse versions, we also intrduce new metrics, such as delta-errors and sum_errors. The former one capture the difference between paired modified and unmodified samples, while the later one combine mismatches ande indels (and transformed quality score as you wish). These two metrics are composed to overcom (supposedly but need more tests) biases in terms of types of errors introduced by different RNA modifications. We provided miscellaneous scripts *Epinano_make_delta.py* and *Epinano_sumErr.py* to compute them. We showcase the usage of these new metrics with pU modificaitons.  
 
 ### Commands for EpiNano 1.1
 -------------------------------------------------------------------------------------------------------------------
