@@ -1,6 +1,14 @@
 Welcome to the EpiNano wiki!
 
-### Commands for the latest version of EpiNano (version 1.1)
+### Commands for Epinano 1.2 
+
+The commands to use Epinano 1.2 to detect RNA base modifications with and without using machine learing can be foound in *test_data/make_predictions/run.sh* and *test_data/train_models/train_test.sh*.
+
+The commands for reads mapping are the same as shown for previous Epinano versions. 
+But we encourage users to try with different mapping parameters and alternative mappers, for instance, using graphmap2 instead of minimap2. 
+
+
+### Commands for EpiNano 1.1
 -------------------------------------------------------------------------------------------------------------------
 
 The latest version of epinano was re-written in python3 and re-organized to avoid typing multiple commands as required by the [previous versions](https://github.com/enovoa/EpiNano/releases). 
