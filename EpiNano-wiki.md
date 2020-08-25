@@ -4,8 +4,7 @@ Welcome to the EpiNano wiki!
 
 The commands to use Epinano 1.2 to detect RNA base modifications with and without using machine learing can be foound in *test_data/make_predictions/run.sh* and *test_data/train_models/train_test.sh*.
 
-The commands for reads mapping are the same as shown for previous Epinano versions. 
-But we encourage users to try with different mapping parameters and alternative mappers, for instance, using graphmap2 instead of minimap2. 
+The commands for reads mapping are the same as shown for previous Epinano versions. But we encourage users to try out different mapping parameters and alternative mappers, for instance, using graphmap2 instead of minimap2. 
 
 
 ### Commands for EpiNano 1.1
