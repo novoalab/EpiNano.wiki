@@ -1,12 +1,112 @@
 Welcome to the EpiNano wiki!
 
 ### Commands for Epinano 1.2 (hereafter referred to as Epi1.2)
-
-The commands to use Epi1.2 to detect RNA base modifications with and without using machine learing can be foound in *test_data/make_predictions/run.sh* and *test_data/train_models/train_test.sh*.
+-----------------------------------
+The commands to use Epi1.2 to detect RNA base modifications with and without using machine learing can be found in *test_data/make_predictions/run.sh* and *test_data/train_models/train_test.sh*.
 
 The commands for reads mapping are the same as shown for previous Epinano versions. But we encourage users to try out different mapping parameters and alternative mappers, for instance, using graphmap2 instead of minimap2. 
 
-Compared to previouse versions, we also intrduce new metrics, such as delta-errors and sum_errors. The former one capture the difference between paired modified and unmodified samples, while the later one combine mismatches ande indels (and transformed quality score as you wish). These two metrics are composed to overcom (supposedly but need more tests) biases in terms of types of errors introduced by different RNA modifications. We provided miscellaneous scripts *Epinano_make_delta.py* and *Epinano_sumErr.py* to compute them. We showcase the usage of these new metrics with pU modificaitons.  
+Compared to previouse versions, we also intrduce new metrics, such as delta-errors and sum_errors. The former one capture the difference between paired modified and unmodified samples, while the later one combine mismatches ande indels (and transformed quality score as you wish). These two metrics are composed to overcom (supposedly but need extensive tests) biases in terms of types of errors introduced by different RNA modifications. We provided miscellaneous scripts *Epinano_make_delta.py* and *Epinano_sumErr.py* to compute them. We showcase the usage of these new metrics with pU modificaitons.  
+
+
+1. Base-Calling
+```
+guppy_basecaller --device cuda:0 -c rna_r9.4.1_70bps_hac.cfg --compress_fastq -i path/to/fast5_directory -r -s /path/to/save/basecalling_out --fast5_out
+```
+**--device** will be swithed on or off dependent on gpu availability!
+
+2. Reads Mapping
+
+```
+# map to transcriptome
+minimap2 --MD -t 6 -ax map-ont ref.fasta sample.reads.fastq | samtools view -hbS -F 3844 - | samtools sort -@ 6 - sample.reads
+
+# map to genome
+minimap2 --MD -t 6 -ax splice -k14 -uf  ref.fasta sample.reads.fastq | samtools view -hbS -F 3844 - | samtools sort -@ 6 - sample.reads
+```
+
+3. generate **errors** feature table
+```
+python $EPINANO_HOME/Epinano_Variants.py -t 6 -R ref.fasta -b sample.reads.bam -s $EPINANO_HOME/mis/sam2tsv.jar --type t
+```
+By default, --type t: bam file was derived from mapping reads to transcriptome.
+Alternatively, --type g: bam file was produced by mapping reads to genome;
+
+4. extract electrical signals
+```
+sh $EPINANO_HOME/Epinano_Current.sh -b sample.reads.bam -r sample.reads.fastq -f reference.fasta  -t 6  -m g -d fast5_folder/ 
+```
+The output is organized on single-reference-sequence basis and can be combined using *$EPINANO_HOME/misc/concat_events.py*, and can also be re-organized in kmer basis with *$EPINANO_HOME/misc/Slide_Intensity.py*. Last but not least, the per kmer electric current information can be combined with per kmer error features using *$EPINANO_HOME/misc/Join_variants_currents.py*, and can then be used to train models or for preferred statistical analyses.
+
+5. train SVM models
+Suppose we have a pair of samples and know that certain RNA nucleotides in one sample is modified but not in the other one.
+We can label the samples with modificaiton status. 
+```
+bash $EPINANO_HOME/misc/Epinano_LabelSamples.sh -m mod.per_site.5mer.csv -u unm.per_site.5mer.csv -o combined.per_site_raw_feature.5mer.csv
+```
+Then, it is straightforward to train SVM models:
+```
+python $EPINANO_HOME/Epinano_Predict.py \
+          --train combined.per_site_raw_feature.5mer.csv   \
+          --predict combined.per_site_raw_feature.5mer.csv  \
+          --accuracy_estimation --out_prefix train_and_test \
+          --columns 8,13,23 --modification_status_column 26 \
+```
+This is an example using single site- quality, mismatch, and deletion to train SVM models. The output files names will depict the feature used for training. Moreover, the accuracy of all trained models are also listed to aid choosing the final most accurate one.
+
+Note that, in this case, the same sample was used for both training and performance assessment, the *Epinano_Predict* will split the input data in halves for each purpose. It would be nice to have more than one samples.
+
+6. detect modificaitons with trained model(s)
+Given a sample feature table and to predict modificaitons, you only need to run:
+```
+python $EPINANO_HOME/Epinano_Predict.py 
+--model $EPINANO_HOME/models/q3.mis3.del3.MODEL.linear.model.dump 
+--predict sample.per_site.5mer.csv 
+--columns 8,13,23
+--out_prefix some_sample_mod_predictiiton
+```
+
+7. detect modificaitons without using trained model(s)
+```
+Rscript $EPINANO_HOME/Epinano_DiffErr.R -k unm.per.site.var.csv -w mod.per.site.var.csv -d 0.1 -t 3 -p -o diffErr -f mis
+```
+Here, this script uses the mismatch feature (-f mis) to predict modifications. 
+
+It is also possible to use deletion and any other derived features for modification detection. 
+
+For example, we can compose a *sum_err* feature and then use it to detect modifications. 
+```
+python $EPINANO_HOME/misc/Epinano_sumErr.py --file unm.per.site.var.csv --out unm.sum_err.csv --kmer 0 
+python $EPINANO_HOME/misc/Epinano_sumErr.py --file mod.per.site.var.csv --out mod.sum_err.csv --kmer 0
+Rscript $EPINANO_HOME/Epinano_DiffErr.R -k unm.sum_err.csv -w mod.sum_err.csv -d 0.1 -t 3 -p -o sumErr -f sum_err
+```
+
+We also offered *Epinano_make_delta.py* and *Epinano_delta_sumErr.py* to compute difference between modified and un-modiifed samples in terms of the raw and summed errors. These new features capturing difference between samples can also be used for training SVM models or directly utilized to detect modifications. We have shown that SVM models trained with deviance features tend to be robust to modification variaties, which means these models, though trained with a specific type of modificaiton, can be used to predict any type of modifications. But we will keep testing this is more types of RNA modifications. 
+
+8. Visulize results. 
+We provided *Epinano_Plot.R* to visualize Epinnao predictions. All you need is to run this script on any prediciton result generated with the above mentioned method.
+
+```
+Rscript $EPINANO_HOME/misc/Epinano_Plot.R SVM_prediciton.csv
+```
+![](https://github.com/enovoa/EpiNano/blob/master/image/epinano_plots/probM.png)
+
+```
+Rscript $EPINANO_HOME/Epinano_Plot.R diffErr.delta-mis.prediction.csv
+```
+![](https://github.com/enovoa/EpiNano/blob/master/image/epinano_plots/delta-sum_err_barplot.png)
+
+```
+Rscript $EPINANO_HOME/Epinano_Plot.R diffErr.linear-regression.prediction.csv
+```
+![](https://github.com/enovoa/EpiNano/blob/master/image/epinano_plots/sum_err_scatter_plot.png)
+
+
+
+-----------------------------------
+
+
+
 
 ### Commands for EpiNano 1.1
 -------------------------------------------------------------------------------------------------------------------
