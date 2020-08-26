@@ -50,7 +50,7 @@ python $EPINANO_HOME/Epinano_Predict.py \
           --train combined.per_site_raw_feature.5mer.csv   \
           --predict combined.per_site_raw_feature.5mer.csv  \
           --accuracy_estimation --out_prefix train_and_test \
-          --columns 8,13,23 --modification_status_column 26 \
+          --columns 8,13,23 --modification_status_column 26 
 ```
 This is an example using single site- quality, mismatch, and deletion to train SVM models. The output files names will depict the feature used for training. Moreover, the accuracy of all trained models are also listed to aid choosing the final most accurate one.
 
@@ -59,10 +59,10 @@ Note that, in this case, the same sample was used for both training and performa
 6. detect modificaitons with trained model(s)
 Given a sample feature table and to predict modificaitons, you only need to run:
 ```
-python $EPINANO_HOME/Epinano_Predict.py 
---model $EPINANO_HOME/models/q3.mis3.del3.MODEL.linear.model.dump 
---predict sample.per_site.5mer.csv 
---columns 8,13,23
+python $EPINANO_HOME/Epinano_Predict.py \
+--model $EPINANO_HOME/models/q3.mis3.del3.MODEL.linear.model.dump \
+--predict sample.per_site.5mer.csv \
+--columns 8,13,23 \
 --out_prefix some_sample_mod_predictiiton
 ```
 
