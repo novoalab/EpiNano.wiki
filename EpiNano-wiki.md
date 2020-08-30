@@ -44,6 +44,7 @@ We can label the samples with modificaiton status.
 ```
 bash $EPINANO_HOME/misc/Epinano_LabelSamples.sh -m mod.per_site.5mer.csv -u unm.per_site.5mer.csv -o combined.per_site_raw_feature.5mer.csv
 ```
+
 Then, it is straightforward to train SVM models:
 ```
 python $EPINANO_HOME/Epinano_Predict.py \
