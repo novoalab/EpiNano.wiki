@@ -30,6 +30,7 @@ minimap2 --MD -t 6 -ax splice -k14 -uf  ref.fasta sample.reads.fastq | samtools 
 python $EPINANO_HOME/Epinano_Variants.py -t 6 -R ref.fasta -b sample.reads.bam -s $EPINANO_HOME/mis/sam2tsv.jar --type t
 ```
 By default, --type t: bam file was derived from mapping reads to transcriptome.
+
 Alternatively, --type g: bam file was produced by (splicing) mapping reads to genome;
 
 The output xmer.csv file contains the following columns:
