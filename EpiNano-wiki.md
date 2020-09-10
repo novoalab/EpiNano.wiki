@@ -45,7 +45,8 @@ The output xmer.csv file contains the following columns:
 - del[i]: similar to q[i] but the metric is deletion fequency 
 
 Notice that we offered [Slide_Variants.py ](https://github.com/enovoa/EpiNano/blob/master/misc/Slide_Variants.py) can slide the *per.site.var.csv with customer-chosen kmer sizes. 
-______
+
+
 
 
 4. extract electrical signals
