@@ -30,7 +30,22 @@ minimap2 --MD -t 6 -ax splice -k14 -uf  ref.fasta sample.reads.fastq | samtools 
 python $EPINANO_HOME/Epinano_Variants.py -t 6 -R ref.fasta -b sample.reads.bam -s $EPINANO_HOME/mis/sam2tsv.jar --type t
 ```
 By default, --type t: bam file was derived from mapping reads to transcriptome.
-Alternatively, --type g: bam file was produced by mapping reads to genome;
+Alternatively, --type g: bam file was produced by (splicing) mapping reads to genome;
+
+The output xmer.csv file contains the following columns:
+- Kmer: kmer (K consecutive bases)
+- Window: positions in the reference where the kmer was extracted
+- Ref: Reference sequenc ID
+- Strand: to which strand the reads were mapped and features were extracted and computed
+- Coverage: how many reads' bases were mapped at the K consecutive positions
+- q[i]: i=[123...], mean quality score of all reads' bases that are mapped to the same reference position and corresponding to the the ith position in the kmer 
+- mis[i]: similar to q[i] but the metric is mismatch frequency
+- ins[i]: similar to q[i] but the metric is insertion fequency 
+- del[i]: similar to q[i] but the metric is deletion fequency 
+
+Notice that we offered [Slide_Variants.py ](https://github.com/enovoa/EpiNano/blob/master/misc/Slide_Variants.py) can slide the *per.site.var.csv with customer-chose kmer sizes. 
+
+
 
 4. extract electrical signals
 ```
