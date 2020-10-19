@@ -27,11 +27,20 @@ minimap2 --MD -t 6 -ax splice -k14 -uf  ref.fasta sample.reads.fastq | samtools 
 
 3. generate **errors** feature table
 ```
-python $EPINANO_HOME/Epinano_Variants.py -t 6 -R ref.fasta -b sample.reads.bam -s $EPINANO_HOME/mis/sam2tsv.jar --type t
+python $EPINANO_HOME/Epinano_Variants.py -n 4 -R ref.fasta -b sample.reads.bam -s $EPINANO_HOME/mis/sam2tsv.jar --type t
 ```
 By default, --type t: bam file was derived from mapping reads to transcriptome.
 
+The output will be sample.plus_strand.per.site.csv
+
 Alternatively, --type g: bam file was produced by (splicing) mapping reads to genome;
+The output consists of two files: sample.plus_strand.per.site.csv and sample.minus_strand.per.site.csv
+
+The results can be re-organized in per windows/kmers format.
+
+```
+python misc/Slide_Variants.py test_data/make_predictions/ko.plus_strand.per.site.csv 5
+```
 
 The output xmer.csv file contains the following columns:
 - Kmer: kmer (K consecutive bases)
@@ -43,10 +52,6 @@ The output xmer.csv file contains the following columns:
 - mis[i]: similar to q[i] but the metric is mismatch frequency
 - ins[i]: similar to q[i] but the metric is insertion fequency 
 - del[i]: similar to q[i] but the metric is deletion fequency 
-
-Notice that we offered [Slide_Variants.py ](https://github.com/enovoa/EpiNano/blob/master/misc/Slide_Variants.py) can slide the *per.site.var.csv with customer-chosen kmer sizes. 
-
-
 
 
 4. extract electrical signals
