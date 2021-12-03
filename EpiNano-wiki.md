@@ -27,7 +27,7 @@ minimap2 --MD -t 6 -ax splice -k14 -uf  ref.fasta sample.reads.fastq | samtools 
 
 3. generate **errors** feature table
 ```
-python $EPINANO_HOME/Epinano_Variants.py -n 4 -R ref.fasta -b sample.reads.bam -s $EPINANO_HOME/mis/sam2tsv.jar --type t
+python $EPINANO_HOME/Epinano_Variants.py -n 4 -R ref.fasta -b sample.reads.bam -s $EPINANO_HOME/misc/sam2tsv.jar --type t
 ```
 By default, --type t: bam file was derived from mapping reads to transcriptome.
 
